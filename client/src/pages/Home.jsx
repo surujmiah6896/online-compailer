@@ -4,6 +4,8 @@ import { FaArrowUp, FaCode, FaFileAlt, FaFly, FaPlane, FaTerminal, FaUpload } fr
 import CodeEditor from '../components/CodeEditor';
 import { DEFAULT_CODE } from '../utils/default_language';
 import { Button } from '../widgets/Button';
+import axios from 'axios';
+import apiClient from '../services/api';
 
 
 const Home = () => {
@@ -28,6 +30,35 @@ const Home = () => {
     }
 
   }
+
+  const runCode = async () => {
+    console.log(code);
+    console.log(language);
+    console.log(input);
+    console.log(output);
+    // return
+
+    setLoading(true);
+    setError("");
+    setOutput("");
+
+    try {
+      const response = await apiClient.post("/compile", {
+        code,
+        language,
+      });
+
+      if (response.data.error) {
+        setError(response.data.error);
+      } else {
+        setOutput(response.data.output);
+      }
+    } catch (err) {
+      setError(err.response?.data?.error || "Failed to execute code");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -96,7 +127,7 @@ const Home = () => {
         <div className="flex absolute sm:relative bottom-0 right-10 w-[80px] sm:w-full mt-4">
           <Button
             color="bg-white text-zinc-800 mt-4"
-            onClick={() => console.log("Button clicked!")}
+            onClick={() => runCode()}
           >
             <span className='font-semibold items-center justify-center flex gap-2'> <FaArrowUp/> Run</span>
           </Button>
