@@ -1,3 +1,10 @@
+import { writeFile, unlink } from "fs/promises";
+import { randomUUID } from "crypto";
+import { exec } from "child_process";
+import { promisify } from "util";
+
+const execAsync = promisify(exec);
+
 export async function executePHP(code) {
   const filename = `/tmp/code_${randomUUID()}.php`;
 

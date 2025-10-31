@@ -1,10 +1,35 @@
 import express from "express";
-import { VM } from "vm2";
-import { exec } from "child_process";
-import { promisify } from "util";
-import { writeFile, unlink } from "fs/promises";
-import { randomUUID } from "crypto";
-
+import { executeJavaScript } from "../utils/executeJavaScript.js";
+import { executePHP } from "../utils/executePHP.js";
 
 const router = express.Router();
-const execAsync = promisify(exec);
+
+router.post("/compile", async (req, res) => {
+  const { code, language } = req.body;
+
+  if (!code || !language) {
+    return res.status(400).json({ error: "Code and language are required" });
+  }
+
+  try {
+    let result;
+
+    switch (language) {
+      case "javascript":
+        result = await executeJavaScript(code);
+        break;
+      case "php":
+        result = await executePHP(code);
+        break;
+      default:
+        return res.status(400).json({ error: "Unsupported language" });
+    }
+
+    res.json(result);
+  } catch (error) {
+    res.status(500).json({ error: "Server error: " + error.message });
+  }
+});
+
+
+export default router;
