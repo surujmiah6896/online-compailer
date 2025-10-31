@@ -1,10 +1,34 @@
 import React from 'react'
 import { useState } from 'react';
-import { FaCode, FaFileAlt, FaTerminal } from 'react-icons/fa';
+import { FaArrowUp, FaCode, FaFileAlt, FaFly, FaPlane, FaTerminal, FaUpload } from 'react-icons/fa';
+import CodeEditor from '../components/CodeEditor';
+import { DEFAULT_CODE } from '../utils/default_language';
+import { Button } from '../widgets/Button';
+
 
 const Home = () => {
-    const [activeTab, setActiveTab] = useState("Code");
+  const [activeTab, setActiveTab] = useState("Code");
+  const [code, setCode] = useState(DEFAULT_CODE.javascript);
+  const [language, setLanguage] = useState("javascript");
+  const [input, setInput] = useState("");
+  const [output, setOutput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleTabChange = (tab) => {
+    console.log(tab);
     
+    setActiveTab(tab);
+    if (tab === "Code") {
+      setCode(code);
+    } else if (tab === "Input") {
+      setCode(input);
+    } else if (tab === "Output") {
+      setCode(output);
+    }
+
+  }
+
   return (
     <>
       <div className=" mb-6">
@@ -16,7 +40,7 @@ const Home = () => {
           ].map(({ tab, icon }) => (
             <button
               key={tab}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => handleTabChange(tab)}
               className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm capitalize ${
                 activeTab === tab
                   ? "border-white text-white"
@@ -30,6 +54,53 @@ const Home = () => {
             </button>
           ))}
         </nav>
+      </div>
+
+      <div className="p-4 rounded-md">
+        {activeTab === "Code" && (
+          <>
+            {/* Code Editor */}
+            <CodeEditor
+              code={code}
+              type="code"
+              language={language}
+              onChange={setCode}
+            />
+          </>
+        )}
+
+        {activeTab === "Input" && (
+          <>
+            {/* Code Editor */}
+            <CodeEditor
+              code={code}
+              type="input"
+              language={language}
+              onChange={setInput}
+            />
+          </>
+        )}
+
+        {activeTab === "Output" && (
+          <>
+            {/* Code Editor */}
+            <CodeEditor
+              code={code}
+              type="output"
+              language={language}
+              onChange={setOutput}
+            />
+          </>
+        )}
+
+        <div className="flex absolute sm:relative bottom-0 right-10 w-[80px] sm:w-full mt-4">
+          <Button
+            color="bg-white text-zinc-800 mt-4"
+            onClick={() => console.log("Button clicked!")}
+          >
+            <span className='font-semibold items-center justify-center flex gap-2'> <FaArrowUp/> Run</span>
+          </Button>
+        </div>
       </div>
     </>
   );

@@ -1,26 +1,26 @@
 import React from "react";
+import { FaEdit } from "react-icons/fa";
 
-const CodeEditor = ({ code, language, onChange }) => {
+const CodeEditor = ({ code, type, language, onChange }) => {
   return (
-    <div className="code-editor-section">
-      <div className="section-header">
-        <h3>Code Editor ({language})</h3>
+    <div className="w-full h-screen">
+      <div className="flex flex-row items-center gap-2 mb-2">
+        <FaEdit size={20} />
+        <span>PHP</span>
       </div>
       <textarea
-        className="code-editor"
+        name="code"
         value={code}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={`Write your ${language} code here...`}
-        style={{
-          width: "100%",
-          height: "400px",
-          padding: "20px",
-          fontFamily: "monospace",
-          fontSize: "14px",
-        }}
+        placeholder={type === 'code' ? `Write your ${language} code here...` : ''}
+        id="code"
+        className="w-full h-full border focus-visible:border-zinc-600 forced-colors:mask-b-to-zinc-600 rounded-md p-2"
       />
     </div>
   );
 };
 
 export default CodeEditor;
+
+
+
